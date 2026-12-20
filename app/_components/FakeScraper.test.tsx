@@ -1,3 +1,4 @@
+import type * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { importWithMaintenance } from "@/test/maintenance-flag";
@@ -5,7 +6,7 @@ import { importWithMaintenance } from "@/test/maintenance-flag";
 // Sin DOM no se puede enviar el formulario: el estado arranca con una
 // búsqueda ya hecha que no está en el catálogo.
 vi.mock("react", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("react")>();
+  const actual = await importOriginal<typeof React>();
   return {
     ...actual,
     useState: () => [{ id: 1, query: "zzzz" }, () => undefined],
