@@ -4,6 +4,8 @@
 
 Next.js 16 server-rendered. La landing y el catálogo son Server Components sobre datos estáticos (`lib/catalog.ts`); el único componente cliente es el buscador (`app/_components/FakeScraper.tsx`), cuyo "scraping" es un log animado por CSS. El flujo DISFRAZATE (fase 2) genera imágenes con un endpoint de SageMaker (FLUX.2 klein 4B) vía Route Handlers; fase 3 suma el muro (Supabase Realtime).
 
+**Modo mantenimiento (prendido hoy, ADR 0005).** Supabase y SageMaker se borraron. Con `NEXT_PUBLIC_MAINTENANCE` sin valor `off`/`false`/`0`, la franja de `MaintenanceBanner` aparece arriba del nav en todas las páginas, `app/api/*` responde `503 { "error": "mantenimiento" }` sin tocar nada externo, `getSupabase()` devuelve `null` (no hay disfraces scrapeados ni se guardan fotos), el buscador reemplaza "Scrapear" por `ScraperPaused` y `/disfrazate` muestra `ProbadorPaused` en lugar del portón y la cámara. Catálogo, fichas y buscador siguen enteros: salen de `lib/catalog.ts` y `public/catalogo/`.
+
 ## Modules / boundaries
 
 | Módulo                                                                       | Responsabilidad                                                                                                                                       |
@@ -21,6 +23,7 @@ Next.js 16 server-rendered. La landing y el catálogo son Server Components sobr
 | `lib/custom-costumes.server.ts`, `lib/costumes.server.ts`                    | Disfraces scrapeados en Supabase (lecturas con `'use cache'` + tag `custom-costumes`); `getAnyCostume`/`listAllCostumes` unen estáticos y scrapeados. |
 | `lib/costume-namer.server.ts`, `lib/scrape-costume.server.ts`                | Nova Lite (Bedrock) traduce y modera el texto; el orquestador de `POST /api/scrapear` con dependencias inyectadas.                                    |
 | `app/api/scrapear`, `app/api/evento`                                         | Crear un disfraz desde el buscador; pedir el código del evento sin salir de la página.                                                                |
+| `lib/maintenance.ts`, `app/_components/Maintenance.tsx`                      | Flag `MAINTENANCE` y texto del aviso; franja del layout y estados pausados del buscador y del probador (ADR 0005).                                    |
 
 ## Data model
 
@@ -47,10 +50,11 @@ Supabase (proyecto `disfrazate`): tabla `custom_costumes` (lectura pública por 
 
 ## Env vars
 
-Ver `.env.example`. Server-only, validadas con zod en `lib/env.server.ts`:
+Ver `.env.example`. Server-only, validadas con zod en `lib/env.server.ts` (salvo `NEXT_PUBLIC_MAINTENANCE`, que se lee en `lib/maintenance.ts` y se fija en el build):
 
 | Variable                                                 | Default                 | Nota                                        |
 | -------------------------------------------------------- | ----------------------- | ------------------------------------------- |
+| `NEXT_PUBLIC_MAINTENANCE`                                | prendido                | `off`, `false` o `0` lo apagan (ADR 0005)   |
 | `IMAGE_PROVIDER`                                         | `demo`                  | `sagemaker` o `demo`                        |
 | `APP_AWS_REGION`                                         | `us-east-1`             |                                             |
 | `APP_AWS_ACCESS_KEY_ID` / `APP_AWS_SECRET_ACCESS_KEY`    | -                       | obligatorias con `IMAGE_PROVIDER=sagemaker` |

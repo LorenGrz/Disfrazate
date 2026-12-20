@@ -21,6 +21,7 @@ See AGENTS.md for the full table (dev/test/lint/typecheck/format/format:check).
 - `lib/*.server.ts` (env, proveedor de imágenes, portón, contadores en memoria), `lib/scenes.ts` + `pick-scenes.ts` + `prompt.ts`, `app/api/{escenas,disfrazar}`.
 - `proxy.ts`: reescribe slugs inexistentes para que `/disfraz/<x>` devuelva 404 real (con `cacheComponents` + `loading.tsx` el `notFound()` llega con 200).
 - Disfraces scrapeados: `POST /api/scrapear` (portón del evento, Nova Lite traduce/modera, foto con el mismo `ImageProvider`, persistencia en Supabase `custom_costumes` + bucket `catalogo`, slugs `s-…`; sin variables de Supabase responde 503). Lecturas con `'use cache'` + tag `custom-costumes`. ADR 0003.
+- **Modo mantenimiento** (prendido, ADR 0005): `lib/maintenance.ts` (`NEXT_PUBLIC_MAINTENANCE`, solo `off`/`false`/`0` lo apagan). Franja en el layout, `app/api/*` → 503 `{ "error": "mantenimiento" }`, `getSupabase()` → `null`, buscador sin "Scrapear" y `/disfrazate` sin portón ni cámara.
 - Detalle completo: `docs/architecture.md`.
 
 ## Conventions
@@ -43,4 +44,4 @@ See the stack conventions section in AGENTS.md for stack-specific rules.
 - Base branch: dev (main is release-only) — full git rules + where each is enforced: "Workflow contract" in AGENTS.md
 - Project number: 2
 
-Last validated: 2026-10-27
+Last validated: 2026-12-20

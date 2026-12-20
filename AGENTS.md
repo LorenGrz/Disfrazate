@@ -122,7 +122,7 @@ Tests: Vitest + React Testing Library for client components; colocated as `*.tes
 
 ## Known issues
 
-<!-- Keep this list current; delete the placeholder once there is real content. -->
+- Supabase and SageMaker were deleted: the app runs in maintenance mode (`NEXT_PUBLIC_MAINTENANCE`, on by default, ADR 0005). Scraping, the camera flow and every `app/api/*` route are off; the static catalog still works.
 
 ## Project backlog
 
