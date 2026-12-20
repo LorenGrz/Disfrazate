@@ -13,7 +13,7 @@ async function renderLayout(maintenance: boolean): Promise<string> {
     () => import("./layout"),
   );
   return renderToStaticMarkup(
-    <RootLayout>
+    <RootLayout params={Promise.resolve({})}>
       <main>contenido</main>
     </RootLayout>,
   );
