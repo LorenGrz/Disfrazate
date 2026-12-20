@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { costumes, getCostume, type Costume } from "@/lib/catalog";
+import { MAINTENANCE } from "@/lib/maintenance";
 import { CostumeGrid } from "./_components/CostumeGrid";
 import { FakeScraper } from "./_components/FakeScraper";
 import { Ticker } from "./_components/Ticker";
@@ -50,11 +51,13 @@ export default function Home() {
                 Scrapeamos todas las tiendas del planeta buscando tu disfraz de
                 Halloween. Más o menos.
               </p>
-              <p className="mt-4">
-                <Link href="/disfrazate" className="btn btn-accent press">
-                  Disfrazame
-                </Link>
-              </p>
+              {MAINTENANCE ? null : (
+                <p className="mt-4">
+                  <Link href="/disfrazate" className="btn btn-accent press">
+                    Disfrazame
+                  </Link>
+                </p>
+              )}
             </div>
           </div>
         </div>
@@ -103,11 +106,13 @@ export default function Home() {
             absurdas: de vampiro en el supermercado, de banana en una reunión de
             directorio.
           </p>
-          <p className="reveal mt-8" style={{ "--i": 2 } as CSSProperties}>
-            <Link href="/disfrazate" className="btn btn-accent press">
-              Disfrazate
-            </Link>
-          </p>
+          {MAINTENANCE ? null : (
+            <p className="reveal mt-8" style={{ "--i": 2 } as CSSProperties}>
+              <Link href="/disfrazate" className="btn btn-accent press">
+                Disfrazate
+              </Link>
+            </p>
+          )}
         </div>
       </section>
     </main>
