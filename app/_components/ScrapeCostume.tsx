@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { z } from "zod";
+import { isMaintenanceError } from "@/lib/maintenance";
 
 type ScrapeCostumeProps = {
   query: string;
@@ -84,7 +85,10 @@ export function ScrapeCostume({ query, hasResults }: ScrapeCostumeProps) {
         message: failure.success
           ? failure.data.error.message
           : "Algo salió mal. Probá de nuevo",
-        canRetry: response.status === 503 || response.status === 504,
+        // El 503 de mantenimiento no se reintenta (ADR 0005).
+        canRetry:
+          (response.status === 503 || response.status === 504) &&
+          !isMaintenanceError(body),
       });
     } catch {
       if (abort.signal.aborted) return;

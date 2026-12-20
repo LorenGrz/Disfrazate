@@ -66,14 +66,23 @@ export function Probador({ initialSlug, costumes }: ProbadorProps) {
       index,
       status: outcome.ok
         ? { kind: "ready", image: outcome.value }
-        : { kind: "error", message: outcome.message },
+        : {
+            kind: "error",
+            message: outcome.message,
+            retryable: outcome.retryable,
+          },
     });
   }
 
   async function generateAll(forRun: number, slug: string, photo: string) {
     const outcome = await requestScenes(slug, 4, [], currentSignal());
     if (!outcome.ok) {
-      dispatch({ type: "fatal", run: forRun, message: outcome.message });
+      dispatch({
+        type: "fatal",
+        run: forRun,
+        message: outcome.message,
+        retryable: outcome.retryable,
+      });
       return;
     }
     dispatch({ type: "scenes", run: forRun, scenes: outcome.value });
@@ -128,6 +137,7 @@ export function Probador({ initialSlug, costumes }: ProbadorProps) {
         status: {
           kind: "error",
           message: outcome.ok ? "No llegó la escena" : outcome.message,
+          retryable: outcome.ok || outcome.retryable,
         },
       });
       return;
@@ -229,13 +239,15 @@ export function Probador({ initialSlug, costumes }: ProbadorProps) {
             {view.message}
           </p>
           <div className="flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={handleStart}
-              className="btn btn-accent press"
-            >
-              Probar de nuevo
-            </button>
+            {view.retryable ? (
+              <button
+                type="button"
+                onClick={handleStart}
+                className="btn btn-accent press"
+              >
+                Probar de nuevo
+              </button>
+            ) : null}
             <button
               type="button"
               onClick={() => dispatch({ type: "reset" })}

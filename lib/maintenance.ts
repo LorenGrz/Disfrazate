@@ -17,3 +17,20 @@ export const MAINTENANCE = isMaintenanceOn(process.env.NEXT_PUBLIC_MAINTENANCE);
 
 export const MAINTENANCE_MESSAGE =
   "Disfrazate está en mantenimiento: podés recorrer el catálogo, pero por ahora no se pueden generar disfraces.";
+
+/**
+ * El cuerpo es el 503 de mantenimiento (`{ error: { kind: "maintenance" } }`):
+ * los clientes muestran el mensaje y no ofrecen reintentar.
+ */
+export function isMaintenanceError(body: unknown): boolean {
+  if (typeof body !== "object" || body === null || !("error" in body)) {
+    return false;
+  }
+  const { error } = body;
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "kind" in error &&
+    error.kind === "maintenance"
+  );
+}
