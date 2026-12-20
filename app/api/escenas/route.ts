@@ -1,12 +1,18 @@
 import { NextResponse } from "next/server";
 import { escenasBody } from "@/lib/api-schemas";
-import { errorResponse, readJson } from "@/lib/api-response.server";
+import {
+  errorResponse,
+  maintenanceResponse,
+  readJson,
+} from "@/lib/api-response.server";
 import { getAnyCostume } from "@/lib/costumes.server";
 import { hasEventAccess } from "@/lib/event-gate.server";
+import { MAINTENANCE } from "@/lib/maintenance";
 import { pickScenes } from "@/lib/pick-scenes";
 import { getUsageStore } from "@/lib/usage-store.server";
 
 export async function POST(request: Request) {
+  if (MAINTENANCE) return maintenanceResponse();
   if (!(await hasEventAccess())) {
     return errorResponse(401, "unauthorized", "Falta el código del evento");
   }

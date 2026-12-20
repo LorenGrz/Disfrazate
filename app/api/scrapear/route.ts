@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { readJson } from "@/lib/api-response.server";
+import { maintenanceResponse, readJson } from "@/lib/api-response.server";
 import { nameCostume } from "@/lib/costume-namer.server";
 import {
   countCustomCostumes,
@@ -11,6 +11,7 @@ import { listAllCostumes } from "@/lib/costumes.server";
 import { getEnv } from "@/lib/env.server";
 import { hasEventAccess } from "@/lib/event-gate.server";
 import { getImageProvider } from "@/lib/image-provider.server";
+import { MAINTENANCE } from "@/lib/maintenance";
 import { scrapeCostume } from "@/lib/scrape-costume.server";
 import { isScraperConfigured } from "@/lib/supabase.server";
 import { getUsageStore } from "@/lib/usage-store.server";
@@ -18,6 +19,7 @@ import { getUsageStore } from "@/lib/usage-store.server";
 export const maxDuration = 60;
 
 export async function POST(request: Request) {
+  if (MAINTENANCE) return maintenanceResponse();
   const response = await scrapeCostume(
     {
       hasAccess: hasEventAccess,

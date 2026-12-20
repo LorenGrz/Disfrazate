@@ -1,9 +1,14 @@
 import { after, NextResponse } from "next/server";
 import { disfrazarBody } from "@/lib/api-schemas";
-import { errorResponse, readJson } from "@/lib/api-response.server";
+import {
+  errorResponse,
+  maintenanceResponse,
+  readJson,
+} from "@/lib/api-response.server";
 import { getAnyCostume } from "@/lib/costumes.server";
 import { hasEventAccess } from "@/lib/event-gate.server";
 import { getImageProvider } from "@/lib/image-provider.server";
+import { MAINTENANCE } from "@/lib/maintenance";
 import { saveGeneration } from "@/lib/participant-photos.server";
 import { buildPrompt } from "@/lib/prompt";
 import { getScene, getStyle } from "@/lib/scenes";
@@ -14,6 +19,7 @@ export const maxDuration = 60;
 // La foto nunca se loguea. Con el consentimiento de /terminos, la foto y el
 // resultado se guardan en un bucket privado de Supabase (ADR 0004), después de responder.
 export async function POST(request: Request) {
+  if (MAINTENANCE) return maintenanceResponse();
   if (!(await hasEventAccess())) {
     return errorResponse(401, "unauthorized", "Falta el código del evento");
   }
