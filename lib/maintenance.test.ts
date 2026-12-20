@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   MAINTENANCE,
+  MAINTENANCE_KIND,
   MAINTENANCE_MESSAGE,
   isMaintenanceError,
   isMaintenanceOn,
@@ -37,7 +38,7 @@ describe("isMaintenanceError", () => {
   it("should be true when the body is the maintenance error", () => {
     expect(
       isMaintenanceError({
-        error: { kind: "maintenance", message: MAINTENANCE_MESSAGE },
+        error: { kind: MAINTENANCE_KIND, message: MAINTENANCE_MESSAGE },
       }),
     ).toBe(true);
   });

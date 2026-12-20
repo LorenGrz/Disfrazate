@@ -5,7 +5,7 @@ import {
   unstable_doesMiddlewareMatch,
 } from "next/experimental/testing/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { MAINTENANCE_MESSAGE } from "@/lib/maintenance";
+import { MAINTENANCE_KIND, MAINTENANCE_MESSAGE } from "@/lib/maintenance";
 import { config, proxy } from "./proxy";
 
 function post(path: string): NextRequest {
@@ -32,7 +32,7 @@ describe("proxy in maintenance mode", () => {
 
       expect(response.status).toBe(503);
       expect(await response.json()).toEqual({
-        error: { kind: "maintenance", message: MAINTENANCE_MESSAGE },
+        error: { kind: MAINTENANCE_KIND, message: MAINTENANCE_MESSAGE },
       });
     });
   }

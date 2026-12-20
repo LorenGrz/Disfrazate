@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { MAINTENANCE_MESSAGE } from "@/lib/maintenance";
+import { MAINTENANCE_KIND, MAINTENANCE_MESSAGE } from "@/lib/maintenance";
 import { requestImage, requestScenes } from "./api-client";
 
 const scene = { id: "a", label: "A", styleId: "flash", styleLabel: "Flash" };
@@ -18,7 +18,7 @@ describe("api-client errors", () => {
 
   it("should show the maintenance message without a retry when the API is in maintenance", async () => {
     answer(503, {
-      error: { kind: "maintenance", message: MAINTENANCE_MESSAGE },
+      error: { kind: MAINTENANCE_KIND, message: MAINTENANCE_MESSAGE },
     });
 
     const outcome = await requestScenes(
