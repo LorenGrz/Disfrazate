@@ -35,10 +35,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es-AR" className={`${archivo.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
-        {MAINTENANCE ? <MaintenanceBanner /> : null}
-        <SiteNav />
-        <div className="flex flex-1 flex-col">{children}</div>
+      <body className="site min-h-full">
+        <div className="site-top">
+          {MAINTENANCE ? <MaintenanceBanner /> : null}
+          <SiteNav />
+        </div>
+        {children}
         <SiteFooter />
       </body>
     </html>

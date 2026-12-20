@@ -26,8 +26,6 @@
 }
 
 html {
-  /* Alto de la franja de mantenimiento: la portada lo descuenta. */
-  --maintenance-h: 0rem;
   background: var(--ground);
   color: var(--ink);
   scroll-behavior: auto;
@@ -201,14 +199,37 @@ input:focus-visible {
   color: var(--field-ink);
 }
 
-/* La franja ocupa 3 líneas en mobile y 2 desde sm (max 60ch). */
-html:has(.maintenance-strip) {
-  --maintenance-h: 6.375rem;
+/*
+ * Columna del sitio: arriba (franja + nav), contenido y pie. La portada
+ * parte su <main> en dos filas (hero y resto) con subgrid y pone un
+ * separador que cubre la fila de arriba y la del hero con el alto de la
+ * pantalla: el hero se queda con lo que sobra, mida lo que mida la franja.
+ */
+.site {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto auto;
 }
-@media (min-width: 40rem) {
-  html:has(.maintenance-strip) {
-    --maintenance-h: 4.875rem;
-  }
+.site-top {
+  grid-row: 1;
+}
+.site > main {
+  grid-row: 2;
+}
+.site > footer {
+  grid-row: 4;
+}
+.site > .home {
+  grid-row: 2 / span 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+}
+.first-screen {
+  grid-row: 1 / span 2;
+  grid-column: 1;
+  min-height: 100svh;
+  pointer-events: none;
 }
 
 /* Ticker de borde: logs falsos de scraping. */
