@@ -29,7 +29,7 @@ const featured: readonly Costume[] = featuredSlugs
 export default function Home() {
   return (
     <main>
-      <section className="flex min-h-[calc(100svh-4.5rem)] flex-col">
+      <section className="flex min-h-[calc(100svh-4.5rem-var(--maintenance-h))] flex-col">
         <h1 className="display text-mega gutter -mb-[0.02em] overflow-hidden whitespace-nowrap">
           Disfrazate
         </h1>

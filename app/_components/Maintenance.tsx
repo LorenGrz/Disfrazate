@@ -5,7 +5,7 @@ import { MAINTENANCE_MESSAGE } from "@/lib/maintenance";
 export function MaintenanceBanner() {
   return (
     <aside aria-label="Aviso de mantenimiento" className="maintenance-strip">
-      <p className="gutter max-w-[72ch] py-3 text-small font-medium">
+      <p className="gutter max-w-[60ch] py-3 text-small font-medium">
         {MAINTENANCE_MESSAGE}
       </p>
     </aside>

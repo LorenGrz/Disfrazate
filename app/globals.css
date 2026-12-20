@@ -26,6 +26,8 @@
 }
 
 html {
+  /* Alto de la franja de mantenimiento: la portada lo descuenta. */
+  --maintenance-h: 0rem;
   background: var(--ground);
   color: var(--ink);
   scroll-behavior: auto;
@@ -197,6 +199,16 @@ input:focus-visible {
       bottom / 100% var(--hazard) no-repeat,
     var(--field-1);
   color: var(--field-ink);
+}
+
+/* La franja ocupa 3 líneas en mobile y 2 desde sm (max 60ch). */
+html:has(.maintenance-strip) {
+  --maintenance-h: 6.375rem;
+}
+@media (min-width: 40rem) {
+  html:has(.maintenance-strip) {
+    --maintenance-h: 4.875rem;
+  }
 }
 
 /* Ticker de borde: logs falsos de scraping. */
