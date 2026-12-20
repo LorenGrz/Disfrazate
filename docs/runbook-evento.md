@@ -1,5 +1,7 @@
 # Runbook del evento SIDEQUEST
 
+> **Obsoleto mientras dure el modo mantenimiento (ADR 0005).** El proyecto de Supabase y el endpoint y el bucket de SageMaker que este runbook prende y apaga se borraron. Para volver a usarlo hace falta un backend nuevo (proyecto de Supabase con `supabase/migrations/`, endpoint de imágenes y variables en Vercel) y apagar el flag con `NEXT_PUBLIC_MAINTENANCE=off` y un redeploy. Hasta entonces, "encendé la app" no tiene nada que encender.
+
 Qué hacer cuando Loren dice **"encendé la app"** (prender) o **"apagá la app"** (apagar). La web en Vercel está siempre arriba; lo que se prende y se apaga es la **GPU** (el endpoint de SageMaker `disfrazate-flux`), que es lo único que cobra por hora (~US$1,41/h, sale de los créditos de AWS).
 
 - Producción: https://disfrazate.vercel.app

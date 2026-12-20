@@ -5,6 +5,7 @@ import { requestImage, requestScenes } from "./api-client";
 import { CostumePicker, type CostumeOption } from "./CostumePicker";
 import { GeneratingLog } from "./GeneratingLog";
 import { PhotoStep } from "./PhotoStep";
+import { ProbadorError } from "./ProbadorError";
 import { initialState, reducer, type SceneRef } from "./probador-state";
 import { ResultCard } from "./ResultCard";
 
@@ -66,14 +67,23 @@ export function Probador({ initialSlug, costumes }: ProbadorProps) {
       index,
       status: outcome.ok
         ? { kind: "ready", image: outcome.value }
-        : { kind: "error", message: outcome.message },
+        : {
+            kind: "error",
+            message: outcome.message,
+            retryable: outcome.retryable,
+          },
     });
   }
 
   async function generateAll(forRun: number, slug: string, photo: string) {
     const outcome = await requestScenes(slug, 4, [], currentSignal());
     if (!outcome.ok) {
-      dispatch({ type: "fatal", run: forRun, message: outcome.message });
+      dispatch({
+        type: "fatal",
+        run: forRun,
+        message: outcome.message,
+        retryable: outcome.retryable,
+      });
       return;
     }
     dispatch({ type: "scenes", run: forRun, scenes: outcome.value });
@@ -128,6 +138,7 @@ export function Probador({ initialSlug, costumes }: ProbadorProps) {
         status: {
           kind: "error",
           message: outcome.ok ? "No llegó la escena" : outcome.message,
+          retryable: outcome.ok || outcome.retryable,
         },
       });
       return;
@@ -197,7 +208,7 @@ export function Probador({ initialSlug, costumes }: ProbadorProps) {
           </h2>
           {view.step === "generando" ? <GeneratingLog /> : null}
           {view.cards ? (
-            <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {view.cards.map((card, index) => (
                 <ResultCard
                   key={index}
@@ -223,28 +234,12 @@ export function Probador({ initialSlug, costumes }: ProbadorProps) {
       ) : null}
 
       {view.step === "error" ? (
-        <section className="flex flex-col items-start gap-6">
-          <h2 className="display text-h3">Se trabó el probador</h2>
-          <p role="alert" className="max-w-xl">
-            {view.message}
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={handleStart}
-              className="btn btn-accent press"
-            >
-              Probar de nuevo
-            </button>
-            <button
-              type="button"
-              onClick={() => dispatch({ type: "reset" })}
-              className="btn press"
-            >
-              Elegir otro disfraz
-            </button>
-          </div>
-        </section>
+        <ProbadorError
+          message={view.message}
+          retryable={view.retryable}
+          onRetry={handleStart}
+          onReset={() => dispatch({ type: "reset" })}
+        />
       ) : null}
     </div>
   );

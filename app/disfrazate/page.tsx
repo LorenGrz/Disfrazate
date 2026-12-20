@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { getAnyCostume, listAllCostumes } from "@/lib/costumes.server";
 import { hasEventAccess } from "@/lib/event-gate.server";
+import { MAINTENANCE } from "@/lib/maintenance";
+import { ProbadorPaused } from "@/app/_components/Maintenance";
 import { unlockEvent } from "./actions";
 import { Probador } from "./_components/Probador";
 
@@ -65,11 +67,15 @@ async function Gate({
 
 export default function DisfrazatePage(props: PageProps<"/disfrazate">) {
   return (
-    <main className="gutter surface flex flex-1 flex-col gap-10 py-20">
+    <main className="gutter surface flex flex-1 flex-col gap-10 py-10 md:py-20">
       <h1 className="display text-h2">El probador</h1>
-      <Suspense fallback={<p role="status">Abriendo el probador...</p>}>
-        <Gate searchParams={props.searchParams} />
-      </Suspense>
+      {MAINTENANCE ? (
+        <ProbadorPaused />
+      ) : (
+        <Suspense fallback={<p role="status">Abriendo el probador...</p>}>
+          <Gate searchParams={props.searchParams} />
+        </Suspense>
+      )}
     </main>
   );
 }

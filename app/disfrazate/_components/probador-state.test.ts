@@ -50,3 +50,32 @@ describe("probador reducer reset", () => {
     expect(next.view).toEqual(initialState(undefined).view);
   });
 });
+
+describe("probador reducer fatal", () => {
+  const generating: State = {
+    run: 2,
+    view: {
+      step: "generando",
+      slug: "vampiro",
+      photo: "data:image/jpeg;base64,AAAA",
+      cards: null,
+    },
+  };
+
+  it("should keep whether the error can be retried when the run fails", () => {
+    const next = reducer(generating, {
+      type: "fatal",
+      run: 2,
+      message: "En mantenimiento",
+      retryable: false,
+    });
+
+    expect(next.view).toEqual({
+      step: "error",
+      slug: "vampiro",
+      photo: "data:image/jpeg;base64,AAAA",
+      message: "En mantenimiento",
+      retryable: false,
+    });
+  });
+});
