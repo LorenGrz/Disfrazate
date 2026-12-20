@@ -43,9 +43,11 @@ export function ResultCard({
         {status.kind === "error" ? (
           <div className="absolute inset-0 flex flex-col items-start justify-center gap-4 p-6">
             <p role="alert">{status.message}</p>
-            <button type="button" onClick={onRetry} className="btn press">
-              Reintentar
-            </button>
+            {status.retryable ? (
+              <button type="button" onClick={onRetry} className="btn press">
+                Reintentar
+              </button>
+            ) : null}
           </div>
         ) : null}
       </div>

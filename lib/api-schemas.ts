@@ -73,6 +73,7 @@ export type ApiErrorKind =
   | "invalid"
   | "limit"
   | "offline"
+  | "maintenance"
   | "timeout"
   | "rejected"
   | "internal";

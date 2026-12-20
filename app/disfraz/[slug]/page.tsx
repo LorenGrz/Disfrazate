@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { costumes, mercadoLibreUrl, storesFor } from "@/lib/catalog";
 import { getAnyCostume } from "@/lib/costumes.server";
 import { formatARS, formatCount } from "@/lib/format";
+import { MAINTENANCE } from "@/lib/maintenance";
 import Link from "next/link";
 import { Specimen } from "@/app/_components/Specimen";
 
@@ -65,12 +66,14 @@ export default async function CostumePage({
             >
               Ver publicación
             </a>
-            <Link
-              href={`/disfrazate?disfraz=${costume.slug}`}
-              className="btn btn-accent press"
-            >
-              Disfrazate
-            </Link>
+            {MAINTENANCE ? null : (
+              <Link
+                href={`/disfrazate?disfraz=${costume.slug}`}
+                className="btn btn-accent press"
+              >
+                Disfrazate
+              </Link>
+            )}
           </div>
         </div>
       </div>

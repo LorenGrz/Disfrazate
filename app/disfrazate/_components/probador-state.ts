@@ -8,7 +8,7 @@ export type SceneRef = {
 export type CardStatus =
   | { kind: "pending" }
   | { kind: "ready"; image: string }
-  | { kind: "error"; message: string };
+  | { kind: "error"; message: string; retryable: boolean };
 
 export type Card = { scene: SceneRef; status: CardStatus };
 
@@ -23,7 +23,13 @@ export type View =
     }
   | { step: "generando"; slug: string; photo: string; cards: Card[] | null }
   | { step: "resultado"; slug: string; photo: string; cards: Card[] }
-  | { step: "error"; slug: string; photo: string; message: string };
+  | {
+      step: "error";
+      slug: string;
+      photo: string;
+      message: string;
+      retryable: boolean;
+    };
 
 /** `run` descarta respuestas tardías de una corrida anterior. */
 export type State = { run: number; view: View };
@@ -36,7 +42,7 @@ export type Action =
   | { type: "consent"; value: boolean }
   | { type: "start" }
   | { type: "scenes"; run: number; scenes: SceneRef[] }
-  | { type: "fatal"; run: number; message: string }
+  | { type: "fatal"; run: number; message: string; retryable: boolean }
   | { type: "card"; run: number; index: number; status: CardStatus }
   | { type: "swap"; run: number; index: number; scene: SceneRef }
   | { type: "reset"; slug?: string };
@@ -131,6 +137,7 @@ export function reducer(state: State, action: Action): State {
           slug: view.slug,
           photo: view.photo,
           message: action.message,
+          retryable: action.retryable,
         },
       };
     case "card": {

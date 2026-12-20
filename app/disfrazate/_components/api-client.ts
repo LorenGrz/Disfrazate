@@ -1,7 +1,9 @@
+import { isMaintenanceError } from "@/lib/maintenance";
 import type { SceneRef } from "./probador-state";
 
 export type ApiOutcome<T> =
-  { ok: true; value: T } | { ok: false; status: number; message: string };
+  | { ok: true; value: T }
+  | { ok: false; status: number; message: string; retryable: boolean };
 
 const NETWORK_ERROR =
   "No pudimos conectar. Revisá tu internet y probá de nuevo";
@@ -36,11 +38,13 @@ async function post(
         ok: false,
         status: response.status,
         message: errorMessage(body),
+        // En mantenimiento reintentar no sirve de nada (ADR 0005).
+        retryable: !isMaintenanceError(body),
       };
     }
     return { ok: true, value: body };
   } catch {
-    return { ok: false, status: 0, message: NETWORK_ERROR };
+    return { ok: false, status: 0, message: NETWORK_ERROR, retryable: true };
   }
 }
 
@@ -75,7 +79,12 @@ export async function requestScenes(
     ? raw.map(toSceneRef).filter((scene) => scene !== undefined)
     : [];
   if (scenes.length === 0) {
-    return { ok: false, status: 500, message: "No llegaron escenas" };
+    return {
+      ok: false,
+      status: 500,
+      message: "No llegaron escenas",
+      retryable: true,
+    };
   }
   return { ok: true, value: scenes };
 }
@@ -99,7 +108,12 @@ export async function requestImage(input: {
   if (!outcome.ok) return outcome;
   const image = isRecord(outcome.value) ? outcome.value.image : undefined;
   if (typeof image !== "string") {
-    return { ok: false, status: 500, message: "No llegó la imagen" };
+    return {
+      ok: false,
+      status: 500,
+      message: "No llegó la imagen",
+      retryable: true,
+    };
   }
   return { ok: true, value: image };
 }

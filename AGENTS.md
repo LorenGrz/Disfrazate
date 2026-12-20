@@ -12,7 +12,7 @@ A new agent session should understand this project from these files alone, in th
 4. `docs/architecture.md` - overview, modules, data model, key flows, external services, env, deploy.
 5. `docs/decisions/` - ADRs: why a non-trivial trade-off was decided the way it was.
 6. `docs/superpowers/specs/` and `docs/superpowers/plans/` - what is being built and how, per unit of work.
-7. `docs/runbook-evento.md` - "encendé la app" / "apagá la app" (GPU on/off) for the event day.
+7. `docs/runbook-evento.md` - "encendé la app" / "apagá la app" (GPU on/off) for the event day. **Obsolete while maintenance mode lasts** (ADR 0005): the Supabase project and the SageMaker endpoint it drives were deleted. Using it again needs a new backend (Supabase project, image endpoint, env vars in Vercel) and `NEXT_PUBLIC_MAINTENANCE=off` plus a redeploy.
 8. `docs/prompts.md` - every AI prompt the app sends, with history and lessons. Update it in the same PR as any prompt change.
 
 ## Purpose
@@ -122,7 +122,7 @@ Tests: Vitest + React Testing Library for client components; colocated as `*.tes
 
 ## Known issues
 
-<!-- Keep this list current; delete the placeholder once there is real content. -->
+- Supabase and SageMaker were deleted: the app runs in maintenance mode (`NEXT_PUBLIC_MAINTENANCE`, on by default, ADR 0005). Scraping, the camera flow, the "Disfrazame" buttons and every `/api/*` route (cut in `proxy.ts`) are off; the static catalog still works.
 
 ## Project backlog
 
