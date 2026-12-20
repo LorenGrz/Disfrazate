@@ -22,7 +22,7 @@ Un único flag, `NEXT_PUBLIC_MAINTENANCE`, leído en `lib/maintenance.ts` y **pr
 - el layout muestra una franja de aviso arriba del nav, el buscador cambia el botón "Scrapear" por un texto y `/disfrazate` cambia el portón y la cámara por un aviso con link al catálogo;
 - los botones rojos "Disfrazame" que llevan a `/disfrazate` (nav, hero y cierre de la portada, ficha del disfraz) no se muestran. `/disfrazate` sigue existiendo con su aviso para quien llegue por un link viejo.
 
-El código de Supabase, SageMaker y Bedrock queda intacto para una migración futura. Es `NEXT_PUBLIC_` porque el buscador y la franja también lo leen en el cliente; Next lo fija en el build, así que cambiarlo requiere un redeploy.
+El código de Supabase, SageMaker y Bedrock queda intacto para una migración futura. Es `NEXT_PUBLIC_` porque el buscador (`FakeScraper`, componente de cliente) también lo lee en el cliente; la franja no, porque `MaintenanceBanner` se renderiza en `app/layout.tsx`, que es Server Component; Next lo fija en el build, así que cambiarlo requiere un redeploy.
 
 ## Alternatives considered
 
