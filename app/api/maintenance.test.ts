@@ -6,7 +6,7 @@ const nameCostume = vi.fn();
 
 vi.mock("@/lib/supabase.server", () => ({
   getSupabase,
-  isScraperConfigured: () => getSupabase() !== null,
+  isScraperConfigured: vi.fn(() => false),
 }));
 vi.mock("@/lib/image-provider.server", () => ({ getImageProvider }));
 vi.mock("@/lib/costume-namer.server", () => ({ nameCostume }));
