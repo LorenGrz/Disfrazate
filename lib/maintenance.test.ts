@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { MAINTENANCE, isMaintenanceOn } from "./maintenance";
+import {
+  MAINTENANCE,
+  MAINTENANCE_MESSAGE,
+  isMaintenanceError,
+  isMaintenanceOn,
+} from "./maintenance";
 
 describe("isMaintenanceOn", () => {
   it("should be on when the variable is not set", () => {
@@ -25,5 +30,23 @@ describe("MAINTENANCE", () => {
   it("should be on by default when NEXT_PUBLIC_MAINTENANCE is not set", () => {
     expect(process.env.NEXT_PUBLIC_MAINTENANCE).toBeUndefined();
     expect(MAINTENANCE).toBe(true);
+  });
+});
+
+describe("isMaintenanceError", () => {
+  it("should be true when the body is the maintenance error", () => {
+    expect(
+      isMaintenanceError({
+        error: { kind: "maintenance", message: MAINTENANCE_MESSAGE },
+      }),
+    ).toBe(true);
+  });
+
+  it("should be false when the body is another error or not an error", () => {
+    expect(
+      isMaintenanceError({ error: { kind: "offline", message: "apagado" } }),
+    ).toBe(false);
+    expect(isMaintenanceError({ error: "mantenimiento" })).toBe(false);
+    expect(isMaintenanceError(undefined)).toBe(false);
   });
 });
