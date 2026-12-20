@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
+import { MAINTENANCE } from "@/lib/maintenance";
+import { MaintenanceBanner } from "./_components/Maintenance";
 import { SiteFooter } from "./_components/SiteFooter";
 import { SiteNav } from "./_components/SiteNav";
 import "./globals.css";
@@ -34,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es-AR" className={`${archivo.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
+        {MAINTENANCE ? <MaintenanceBanner /> : null}
         <SiteNav />
         <div className="flex flex-1 flex-col">{children}</div>
         <SiteFooter />

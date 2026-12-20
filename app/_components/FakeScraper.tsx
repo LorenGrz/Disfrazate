@@ -2,6 +2,8 @@
 
 import { useState, type CSSProperties, type FormEvent } from "react";
 import { findCostumes, costumes } from "@/lib/catalog";
+import { MAINTENANCE } from "@/lib/maintenance";
+import { ScraperPaused } from "./Maintenance";
 import { Results } from "./Results";
 import { ScrapeCostume } from "./ScrapeCostume";
 
@@ -73,7 +75,14 @@ export function FakeScraper() {
             style={{ "--i": lines.length } as CSSProperties}
           >
             <Results query={run.query} results={results} />
-            <ScrapeCostume query={run.query} hasResults={results.length > 0} />
+            {MAINTENANCE ? (
+              <ScraperPaused hasResults={results.length > 0} />
+            ) : (
+              <ScrapeCostume
+                query={run.query}
+                hasResults={results.length > 0}
+              />
+            )}
           </div>
         </div>
       ) : null}
