@@ -184,6 +184,21 @@ input:focus-visible {
   }
 }
 
+/* Aviso de mantenimiento: franja naranja con un borde de obra abajo. */
+.maintenance-strip {
+  --hazard: 0.375rem;
+  padding-bottom: var(--hazard);
+  background:
+    repeating-linear-gradient(
+        -45deg,
+        var(--field-ink) 0 0.5rem,
+        var(--field-1) 0.5rem 1rem
+      )
+      bottom / 100% var(--hazard) no-repeat,
+    var(--field-1);
+  color: var(--field-ink);
+}
+
 /* Ticker de borde: logs falsos de scraping. */
 .ticker {
   overflow: hidden;
