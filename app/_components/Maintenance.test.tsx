@@ -8,7 +8,7 @@ import {
 } from "./Maintenance";
 
 describe("MaintenanceBanner", () => {
-  it("should show the maintenance message in a labelled landmark", () => {
+  it("should show the maintenance message in a labelled landmark when rendered", () => {
     const html = renderToStaticMarkup(<MaintenanceBanner />);
 
     expect(html).toContain('aria-label="Aviso de mantenimiento"');
@@ -30,7 +30,7 @@ describe("ScraperPaused", () => {
 });
 
 describe("ProbadorPaused", () => {
-  it("should point to the catalog instead of the camera flow", () => {
+  it("should point to the catalog instead of the camera flow when the probador is paused", () => {
     const html = renderToStaticMarkup(<ProbadorPaused />);
 
     expect(html).toContain("mantenimiento");
