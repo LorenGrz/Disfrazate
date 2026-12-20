@@ -1,7 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import type { ApiError, ApiErrorKind } from "./api-schemas";
-import { MAINTENANCE_MESSAGE } from "./maintenance";
+import { MAINTENANCE_KIND, MAINTENANCE_MESSAGE } from "./maintenance";
 
 export function errorResponse(
   status: number,
@@ -22,5 +22,5 @@ export async function readJson(request: Request): Promise<unknown> {
 
 /** 503 de todas las rutas de `app/api/*` mientras dura el mantenimiento (ADR 0005). */
 export function maintenanceResponse(): NextResponse<ApiError> {
-  return errorResponse(503, "maintenance", MAINTENANCE_MESSAGE);
+  return errorResponse(503, MAINTENANCE_KIND, MAINTENANCE_MESSAGE);
 }

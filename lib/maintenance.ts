@@ -7,6 +7,8 @@
  * `0`) en el build: el prefijo `NEXT_PUBLIC_` lo inyecta también en el cliente.
  * ADR 0005.
  */
+import type { ApiErrorKind } from "./api-schemas";
+
 const OFF_VALUES: ReadonlySet<string> = new Set(["off", "false", "0"]);
 
 export function isMaintenanceOn(raw: string | undefined): boolean {
@@ -17,6 +19,9 @@ export const MAINTENANCE = isMaintenanceOn(process.env.NEXT_PUBLIC_MAINTENANCE);
 
 export const MAINTENANCE_MESSAGE =
   "Disfrazate está en mantenimiento: podés recorrer el catálogo, pero por ahora no se pueden generar disfraces.";
+
+/** `kind` del 503 de mantenimiento; atado a `ApiErrorKind` para que un rename no compile. */
+export const MAINTENANCE_KIND = "maintenance" satisfies ApiErrorKind;
 
 /**
  * El cuerpo es el 503 de mantenimiento (`{ error: { kind: "maintenance" } }`):
@@ -31,6 +36,6 @@ export function isMaintenanceError(body: unknown): boolean {
     typeof error === "object" &&
     error !== null &&
     "kind" in error &&
-    error.kind === "maintenance"
+    error.kind === MAINTENANCE_KIND
   );
 }
